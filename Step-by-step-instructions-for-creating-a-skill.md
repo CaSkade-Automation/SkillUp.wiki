@@ -1,0 +1,56 @@
+# Create new maven project
+Open Eclipse and go to File -> New -> Other. The following window opens, in which you select maven project: 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject.JPG)
+
+In the new window check the box for simple project. Choose a workspace location (default or other) and if desired a working set.  
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject2.JPG)
+
+Now a groupId and artifactId are required. Name and description are optional. Your maven project is created! 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject3.JPG)
+
+# Necessary extensions of the POM file
+
+In the package explorer the last entry in the new maven project should be the pom file. At first the file should look like this: 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStart.JPG)
+
+To create a skill, the following dependency is necessary. Also, the packaging must be added. 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMDependency.JPG)
+
+In order to create a maven project, the following plugins are required. 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMMavenPlugins.JPG)
+
+# Create a skill
+
+In Package Explorer under the new maven project, right-click on src/main/java -> New -> Package. Add a name for the package. 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/SkillPackage.JPG)
+
+Right-click on the new package -> New -> Class. Add a name for the class that represents the skill. 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/SkillClass.JPG)
+
+Now the actual skill can be created. The created class Skill must be provided with an annotation @Skill, so that the skill is also recognized as such by SkillUp and is provided for execution. If the annotation is not found yet refresh (F5) or maven -> update project (Alt+F5). SkillIri, moduleIri and type are necessary. ModuleIri must match the IRI of the previously created module (if not already created see Wiki Create Module). The type has to be a class which extends the class SkillType. Currently there are extending classes OpcUaSkillType and RestSkillType. CapabilityIri and description are optional.  
+
+```Java
+@Skill(skillIri = "https://my-example-skill.com/#AddSkill", capabilityIri = "https://my-example-capability.com/#CapAA", moduleIri = "https://hsu-hh.de/modules#ModuleA", type = OpcUaSkillType.class, description = "This is an example skill.")
+public class AddSkill {
+``` 
+
+Next, parameters and outputs can be defined. Parameters and outputs are fields and must be marked with corresponding annotations. 
+```Java
+@SkillParameter(isRequired = true, option = { "4", "3", "2" })
+private int a;
+
+@SkillParameter(isRequired = true)
+private int b;
+
+@SkillOutput(isRequired = true)
+private int result;
+```
+The wiki entry will be completed very soon....
