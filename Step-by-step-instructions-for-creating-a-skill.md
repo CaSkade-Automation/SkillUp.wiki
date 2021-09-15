@@ -1,3 +1,5 @@
+This guide shows how to easily create a new skill. 
+
 # Create new maven project
 Open Eclipse and go to File -> New -> Other. The following window opens, in which you select maven project: 
 
@@ -7,7 +9,7 @@ In the new window check the box for simple project. Choose a workspace location 
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject2.JPG)
 
-Now a groupId and artifactId are required. Name and description are optional. Your maven project is created! 
+Now a groupId and artifactId are required. The groupId uniquely identifies your project across all projects. A groupId should follow Java's package name rules. The artifactId is the name of the jar without version. Name and description are optional. Your maven project is created! 
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject3.JPG)
 
@@ -17,7 +19,7 @@ In the package explorer the last entry in the new maven project should be the po
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStart.JPG)
 
-To create a skill, the following dependency is necessary. Also, the packaging must be added. 
+To create a skill, the following dependency is necessary. This dependency allows to use annotations, which are necessary to recognize the skill as such and thus make it usable. Also, the packaging must be added. Defined as a bundle, this bundle can be added to the others in the OSGi framework.
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMDependency.JPG)
 
@@ -53,4 +55,22 @@ private int b;
 @SkillOutput(isRequired = true)
 private int result;
 ```
-The wiki entry will be completed very soon....
+Finally, the actual methods are defined. A method can be assigned to a state, so that triggering the corresponding transition causes the method of the state to be executed. For example, in the Execute state, the two numbers a and b are added. 
+```Java
+@Starting
+public void starting() {
+	System.out.println("Starting with a = " + a + " and b = " + b);
+}
+
+@Execute
+public void execute() {
+	result = a + b;
+}
+
+@Completing
+public void completing() {
+	System.out.println("Completing, result = " + result);
+}
+```
+
+# Build skill 
