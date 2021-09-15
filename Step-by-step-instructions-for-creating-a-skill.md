@@ -74,3 +74,8 @@ public void completing() {
 ```
 
 # Build skill 
+Now the skill is as good as finished. Click on Run -> Run Configurations -> Right Click on Maven Build -> New Configuration and fill it in as shown in the picture. It is important that the project of the new skill is selected in the base directory. Then click on apply and run. 
+
+![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenBuild.JPG)
+
+In package explorer, a jar file should have been created in your skill project under the target folder. This file can now be placed in the apache felix folder in the include folder. As soon as the startFelix.bat is started, this skill is also registered and provided or if felix is already running, the skill is also provided. 
