@@ -1,4 +1,4 @@
-This guide shows how to easily create a new skill. 
+This guide shows how to easily create a new skill with Skill-Up. Before a new skill is created, a module is necessary. You can find the instructions for this at... 
 
 # Create new maven project
 Open Eclipse and go to File -> New -> Other. The following window opens, in which you select maven project: 
