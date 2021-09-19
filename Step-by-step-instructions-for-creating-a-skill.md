@@ -40,7 +40,7 @@ Right-click on the new package -> New -> Class. Add a name for the class that re
 Now the actual skill can be created. The created class Skill must be provided with an annotation @Skill, so that the skill is also recognized as such by Skill-Up and is provided for execution. If the annotation is not found yet refresh (F5) or maven -> update project (Alt+F5). SkillIri, moduleIri and type are necessary. ModuleIri must match the IRI of the module the skill is attached to (if not already created see Wiki ...). The type stands for the technology over which the skill can be applied and has to be a class which extends the class SkillType. Currently there are extending classes OpcUaSkillType and RestSkillType. These two technologies are supported so far. CapabilityIri and description are optional.  
 
 ```Java
-@Skill(skillIri = "https://my-example-skill.com/#AddSkill", capabilityIri = "https://my-example-capability.com/#CapAA", moduleIri = "https://hsu-hh.de/modules#ModuleA", type = OpcUaSkillType.class, description = "This is an example skill.")
+@Skill(skillIri = "https://my-example-skill.com/#AddSkill", capabilityIri = "https://my-example-capability.com/#CapAA", moduleIri = "https://my-example-module.com/#ExampleModule", type = OpcUaSkillType.class, description = "This is an example skill.")
 public class AddSkill {
 ``` 
 Skills have methods that execute their actual ability. For this they need parameters and outputs. The parameters influence the result of such a method, while the outputs are the result of the method. Parameters and outputs are fields and must be marked with corresponding annotations.
