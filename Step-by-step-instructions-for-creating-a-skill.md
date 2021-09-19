@@ -80,5 +80,7 @@ Now the skill is as good as finished. Click on Run -> Run Configurations -> Righ
 # Use of skill
 
 In package explorer, a jar file should have been created in your skill project under the target folder. This file can now be placed in the apache felix folder in the include folder.
+
 To use the skill, further preparations must be made... 
+
 As soon as the startFelix.bat is started, this skill is also registered and provided or if felix is already running, the skill is also provided. As already mentioned, the appropriate module must be available for this, which is also located in this folder.  
