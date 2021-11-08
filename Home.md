@@ -1,6 +1,7 @@
-This Wiki provides some additional documentation on how to use SkillUp.
+This Wiki provides some additional documentation on how to use SkillUp. Check out the following step-by-step guides:
 
-* [Step-by-Step Guide on how to create a skill](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-skill)
+* [How to develop a module](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-module)
+* [How to develop a skill](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-skill)
 
 
 :construction: **Under Construction** :construction: <br>
