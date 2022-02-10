@@ -1,4 +1,3 @@
-# Known Issues
 The following lists provides an overview of issues that were reported.
 🔴: No solution found yet
 🟡: Workaround for some cases exists
