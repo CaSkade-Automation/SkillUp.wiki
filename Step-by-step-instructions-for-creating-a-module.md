@@ -34,7 +34,7 @@ To create a skill, the following dependency is necessary. This dependency allows
 </project>
 ```
 
-In order to compile the project into an OSGi bundle which can be picked up by the SkillUp runtime, a special build plugin has to be added. Make sure to add this to your POM. This snippet shows the dependency as well as the build plugin:
+In order to compile the project into an OSGi bundle which can be picked up by the SkillUp runtime, a special build plugin has to be added. Make sure to add this to your POM. Make also sure to set "packaging" to "bundle. This snippet shows the dependency as well as the build plugin and the packaging setting:
 ```xml
 <!-- Beginning of the POM left out-->
     <dependencies>
@@ -45,6 +45,8 @@ In order to compile the project into an OSGi bundle which can be picked up by th
 	</dependency>
     </dependencies>
     
+    <packaging>bundle</packaging>
+   
     <build>
         <plugins>
 	    <plugin>
