@@ -19,13 +19,57 @@ In the package explorer the last entry in the new maven project should be the po
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStartModule.JPG)
 
-To create a skill, the following dependency is necessary. This dependency allows to use annotations, which are necessary to recognize the module as such and thus make it usable. Also, the packaging must be added. Defined as a bundle, this bundle can be added to the others in the OSGi framework. More on this later.
+To create a skill, the following dependency is necessary. This dependency allows to use annotations, which are necessary to recognize the module as such and thus make it usable. Also, the packaging must be added. Defined as a bundle, this bundle can be added to the others in the OSGi framework. But let's first add the dependency. Inside the `<dependencies>` section, add the annotation dependency.
+```xml
+    <!-- Beginning of the POM left out-->
+    <dependencies>
+        <dependency>
+	    <groupId>io.github.aljoshakoecher.skillup</groupId>
+	    <artifactId>skillup.annotations</artifactId>
+            <version>1.0.0</version>
+	</dependency>
+    </dependencies>
 
-![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMDependencyModule.JPG)
+    <!-- Rest of your POM -->
+</project>
+```
 
-In order to create a maven project and a bundle, the following plugins are required. 
+In order to compile the project into an OSGi bundle which can be picked up by the SkillUp runtime, a special build plugin has to be added. Make sure to add this to your POM. This snippet shows the dependency as well as the build plugin:
+```xml
+<!-- Beginning of the POM left out-->
+    <dependencies>
+        <dependency>
+	    <groupId>io.github.aljoshakoecher.skillup</groupId>
+	    <artifactId>skillup.annotations</artifactId>
+            <version>1.0.0</version>
+	</dependency>
+    </dependencies>
+    
+    <build>
+        <plugins>
+	    <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-compiler-plugin</artifactId>
+		<version>3.8.0</version>
+		<configuration>
+		    <release>11</release>
+		</configuration>
+            </plugin>
+	    <plugin>
+	        <groupId>org.apache.felix</groupId>
+		<artifactId>maven-bundle-plugin</artifactId>
+		<extensions>true</extensions>
+		<configuration>
+		    <instructions>
+		        <_dsannotations>*</_dsannotations>
+		    </instructions>
+		</configuration>
+	    </plugin>
+	</plugins>
+    </build>
 
-![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMMavenPluginsModule.JPG)
+</project>
+```
 
 # Create a module
 
