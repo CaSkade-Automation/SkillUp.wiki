@@ -10,28 +10,28 @@ This guide shows how to easily create a new module with Skill-Up. For this a mac
 ## Create Maven project for the module
 Open Eclipse and go to File -> New -> Other. The following window opens, in which you select maven project: 
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject.JPG">
-    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject.JPG" width=400>
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject.JPG">
+    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject.JPG" width=450>
 </a>
 
 In the new window check the box for simple project. Choose a workspace location (default or other) and if desired a working set.  
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule.JPG">
-    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule.JPG" width=400>
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule.JPG">
+    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule.JPG" width=450>
 </a>
 
 Now a groupId and artifactId are required. The groupId uniquely identifies your project across all projects. A groupId should follow Java's package name rules. The artifactId is the name of the jar without version. Name and description are optional. Your maven project is created! 
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule2.JPG">
-    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule2.JPG" width=400>
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule2.JPG">
+    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule2.JPG" width=450>
 </a>
 
 ## Extend the pom.xml
 
 In the package explorer the last entry in the new maven project should be the pom file. At first the file should look like this: 
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStartModule.JPG">
-    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStartModule.JPG" width=400>
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStartModule.JPG">
+    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/POMStartModule.JPG" width=800>
 </a>
 
 To create a skill, the following dependency is necessary. This dependency allows to use annotations, which are necessary to recognize the module as such and thus make it usable. Also, the packaging must be added. Defined as a bundle, this bundle can be added to the others in the OSGi framework. But let's first add the dependency. Inside the `<dependencies>` section, add the annotation dependency.
@@ -92,13 +92,13 @@ In order to compile the project into an OSGi bundle which can be picked up by th
 
 In Package Explorer under the new maven project, right-click on src/main/java -> New -> Package. Add a name for the package. 
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModulePackage.JPG">
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModulePackage.JPG">
     <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModulePackage.JPG" width=400>
 </a>
 
 Right-click on the new package -> New -> Class. Add a name for the class that represents the module. 
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModuleClass.JPG">
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModuleClass.JPG">
     <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModuleClass.JPG" width=400>
 </a>
 
@@ -116,8 +116,8 @@ public class ExampleModule {
 ## Build the module project
 Now the module is almost finished. Click on Run -> Run Configurations -> Right Click on Maven Build -> New Configuration and fill it in as shown in the picture. It is important that the project of the new module is selected in the base directory. Then click on apply and run. With this the module is ready. 
 
-<a href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenBuildModule.JPG">
-    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenBuildModule.JPG" width=400>
+<a target="_blank" href="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenBuildModule.JPG">
+    <img src="https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenBuildModule.JPG" width=800>
 </a>
 
 ## Use the module
