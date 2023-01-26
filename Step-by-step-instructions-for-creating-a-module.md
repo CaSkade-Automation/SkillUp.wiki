@@ -1,6 +1,13 @@
 This guide shows how to easily create a new module with Skill-Up. For this a machine can be implemented as simple Java classes and only need to be supplemented by a few annotations. 
 
-# Create new maven project
+## Contents
+1. [Setup a Maven project for the module](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-module#create-maven-project-for-the-module)
+2. [Necessary extensions to the pom.xml](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-module#extend-the-pom-xml)
+3. [Create the module class](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-module#create-the-module-class)
+4. [Build the module project](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-module#build-the-module-project)
+5. [Use the the module](https://github.com/aljoshakoecher/skill-up/wiki/Step-by-step-instructions-for-creating-a-module#use-the-module)
+
+## Create Maven project for the module
 Open Eclipse and go to File -> New -> Other. The following window opens, in which you select maven project: 
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProject.JPG)
@@ -13,7 +20,7 @@ Now a groupId and artifactId are required. The groupId uniquely identifies your 
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenProjectModule2.JPG)
 
-# Necessary extensions of the POM file
+## Extend the pom.xml
 
 In the package explorer the last entry in the new maven project should be the pom file. At first the file should look like this: 
 
@@ -73,7 +80,7 @@ In order to compile the project into an OSGi bundle which can be picked up by th
 </project>
 ```
 
-# Create a module
+## Create the module class
 
 In Package Explorer under the new maven project, right-click on src/main/java -> New -> Package. Add a name for the package. 
 
@@ -83,20 +90,23 @@ Right-click on the new package -> New -> Class. Add a name for the class that re
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/ModuleClass.JPG)
 
-Now the actual module can be created. The created class Module must be provided with an annotation @Module, so that the module is also recognized as such by Skill-Up and is provided for execution. If the annotation is not found yet refresh (F5) or maven -> update project (Alt+F5). The ModuleIRI is required for unique identification. CapabilityIri and description are optional.  
+Now the actual module code can be created. The created class Module must be provided with an annotation `@Module` from the dependency added in the pom.xml, so that the module is also recognized by Skill-Up and is prepared for execution. If the annotation is not found yet refresh (F5) or maven -> update project (Alt+F5). 
+`@Module` has three properties: While the moduleIRI is required for unique identification, capabilityIri and description are optional.
 
 ```Java
+import skillup.annotations.Module;
+
 @Module(moduleIri = "https://my-example-module.com/#ExampleModule", description = "MyModule")
 public class ExampleModule {
 }
 ``` 
 
-# Build module
-Now the module is as good as finished. Click on Run -> Run Configurations -> Right Click on Maven Build -> New Configuration and fill it in as shown in the picture. It is important that the project of the new module is selected in the base directory. Then click on apply and run. With this the module is ready. 
+## Build the module project
+Now the module is almost finished. Click on Run -> Run Configurations -> Right Click on Maven Build -> New Configuration and fill it in as shown in the picture. It is important that the project of the new module is selected in the base directory. Then click on apply and run. With this the module is ready. 
 
 ![](https://github.com/aljoshakoecher/skill-up/blob/documentation/images/images/MavenBuildModule.JPG)
 
-# Use of module
+## Use the module
 
 In package explorer, a jar file should have been created in your module project under the target folder. This file can now be placed in the apache felix folder in the include folder.
 
