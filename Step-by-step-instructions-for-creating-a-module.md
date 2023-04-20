@@ -106,6 +106,8 @@ Now the actual module code can be created. The created class Module must be prov
 `@Module` has three properties: While the moduleIRI is required for unique identification, capabilityIri and description are optional.
 
 ```Java
+package module;
+
 import skillup.annotations.Module;
 
 @Module(moduleIri = "https://my-example-module.com/#ExampleModule", description = "MyModule")
